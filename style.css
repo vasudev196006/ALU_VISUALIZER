@@ -1,0 +1,288 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b0f14;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: monospace;
+    overflow: hidden;
+}
+
+.main-wrapper {
+    text-align: center;
+}
+
+.top-row {
+    display: flex;
+    align-items: center;
+    gap: 110px;
+}
+
+.operator {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.6s ease;
+}
+
+.plus-svg {
+    width: 120px;
+    height: 120px;
+}
+
+.plus-shape {
+    fill: none;
+    stroke: #00ff9c;
+    stroke-width: 2;
+    stroke-linejoin: miter;
+    transition: stroke-width 0.3s ease;
+}
+
+.operator.active .plus-shape {
+    stroke-width: 5;
+}
+
+.roller-module {
+    text-align: center;
+}
+
+.roller-window {
+    width: 130px;
+    height: 130px;
+    overflow: hidden;
+    background: #000;
+    border: 2px solid #00ff9c;
+    border-radius: 65px;
+    box-shadow:
+        0 0 15px #00ff9c,
+        inset 0 0 25px rgba(0, 255, 156, 0.2);
+    position: relative;
+    transform-origin: center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.6s ease;
+}
+
+.roller-window.squeezed {
+    transform: scaleX(0.65);
+}
+
+.roller {
+    transition: transform 0.25s ease-in-out;
+}
+
+.digit {
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 95px;
+    color: #00ff9c;
+    text-shadow:
+        0 0 8px #00ff9c,
+        0 0 20px rgba(0, 255, 156, 0.4);
+}
+
+.arrow {
+    cursor: pointer;
+    color: #00ff9c;
+    font-size: 18px;
+    margin: 8px 0;
+    user-select: none;
+    transition: opacity 0.6s ease;
+}
+
+.label {
+    margin-top: 14px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #3a3f45;
+    transition: opacity 0.6s ease;
+}
+
+.compute-wrapper {
+    margin-top: 70px;
+    transition: opacity 0.6s ease;
+}
+
+#computeBtn {
+    padding: 12px 50px;
+    font-size: 14px;
+    letter-spacing: 3px;
+    background: transparent;
+    border: 2px solid #00ff9c;
+    color: #00ff9c;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#computeBtn:hover {
+    background: #00ff9c;
+    color: #0b0f14;
+}
+
+.binary-layer {
+    height: 30px;
+    margin-bottom: 8px;
+    font-size: 20px;
+    letter-spacing: 6px;
+    color: #00ff9c;
+    opacity: 0;
+    transform: translateY(20px) scaleX(0.4);
+    transform-origin: center;
+    transition: transform 0.4s ease,
+        opacity 0.4s ease,
+        letter-spacing 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    z-index: 10;
+}
+
+.binary-layer.emerge {
+    opacity: 1;
+    transform: translateY(-15px) scaleX(1);
+}
+
+.binary-layer.spread {
+    letter-spacing: 1px;
+}
+
+.binary-layer.center-down {
+    transform: translateY(65vh) scaleX(1);
+}
+
+.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#gateCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 5;
+}
+
+#gateCanvas.visible {
+    opacity: 1;
+}
+
+#resetBtn {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    padding: 8px 20px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    background: transparent;
+    border: 1px solid #3a3f45;
+    color: #3a3f45;
+    cursor: pointer;
+    font-family: monospace;
+    transition: 0.2s ease;
+    opacity: 0;
+    z-index: 30;
+}
+
+#resetBtn.visible {
+    opacity: 1;
+}
+
+#resetBtn:hover {
+    border-color: #00ff9c;
+    color: #00ff9c;
+}
+
+#replayBtn {
+    position: fixed;
+    top: 58px;
+    right: 24px;
+    padding: 8px 20px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    background: transparent;
+    border: 1px solid #3a3f45;
+    color: #3a3f45;
+    cursor: pointer;
+    font-family: monospace;
+    transition: 0.2s ease;
+    opacity: 0;
+    z-index: 30;
+}
+
+#replayBtn.visible {
+    opacity: 1;
+}
+
+#replayBtn:hover {
+    border-color: #00ff9c;
+    color: #00ff9c;
+}
+
+#audioOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(11, 15, 20, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    transition: opacity 0.4s ease;
+}
+
+#audioOverlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#audioEnableBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 28px 56px;
+    background: transparent;
+    border: 2px solid #00ff9c;
+    color: #00ff9c;
+    font-family: monospace;
+    font-size: 13px;
+    letter-spacing: 4px;
+    cursor: pointer;
+    border-radius: 65px;
+    box-shadow:
+        0 0 15px #00ff9c,
+        inset 0 0 25px rgba(0, 255, 156, 0.1);
+    transition: 0.2s ease;
+}
+
+#audioEnableBtn:hover {
+    background: #00ff9c;
+    color: #0b0f14;
+    box-shadow:
+        0 0 30px #00ff9c,
+        inset 0 0 25px rgba(0, 255, 156, 0.3);
+}
+
+#audioEnableBtn svg {
+    width: 42px;
+    height: 42px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}

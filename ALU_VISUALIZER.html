@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>ALU Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="audioOverlay">
+        <button id="audioEnableBtn">
+            <svg viewBox="0 0 24 24">
+                <path d="M11 5 6 9H2v6h4l5 4z" />
+                <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+            </svg>
+            TAP TO START
+        </button>
+    </div>
+
+    <div class="main-wrapper">
+
+        <div class="top-row">
+
+            <div class="roller-module" id="rollerA">
+                <div class="binary-layer" id="binaryA">0000</div>
+                <div class="arrow up">▲</div>
+                <div class="roller-window">
+                    <div class="roller" id="trackA"></div>
+                </div>
+                <div class="arrow down">▼</div>
+                <div class="label">INPUT A</div>
+            </div>
+
+            <div class="operator" id="operator">
+                <svg viewBox="0 0 100 100" class="plus-svg">
+                    <path d="
+                    M40 5
+                    H60
+                    V40
+                    H95
+                    V60
+                    H60
+                    V95
+                    H40
+                    V60
+                    H5
+                    V40
+                    H40
+                    Z
+                " class="plus-shape" />
+                </svg>
+            </div>
+
+            <div class="roller-module" id="rollerB">
+                <div class="binary-layer" id="binaryB">0000</div>
+                <div class="arrow up">▲</div>
+                <div class="roller-window">
+                    <div class="roller" id="trackB"></div>
+                </div>
+                <div class="arrow down">▼</div>
+                <div class="label">INPUT B</div>
+            </div>
+
+        </div>
+
+        <div class="compute-wrapper">
+            <button id="computeBtn">COMPUTE</button>
+        </div>
+
+    </div>
+
+    <canvas id="gateCanvas"></canvas>
+    <button id="resetBtn">↺ RESET</button>
+    <button id="replayBtn">▶ REPLAY</button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
